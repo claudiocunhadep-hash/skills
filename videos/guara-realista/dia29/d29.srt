@@ -1,0 +1,35 @@
+1
+00:00:01,000 --> 00:00:03,322
+Hoje é domingo, dia 29 de novembro!
+
+2
+00:00:03,772 --> 00:00:05,769
+E num 29 de novembro, em 1807,
+
+3
+00:00:05,769 --> 00:00:07,433
+a família real portuguesa
+
+4
+00:00:07,433 --> 00:00:08,564
+fugiu de Napoleão
+
+5
+00:00:08,564 --> 00:00:10,427
+e veio parar aqui no Brasil!
+
+6
+00:00:10,877 --> 00:00:12,541
+Imagina o susto quando eles viram
+
+7
+00:00:12,541 --> 00:00:13,902
+um guará pela primeira vez!
+
+8
+00:00:14,352 --> 00:00:16,120
+Com certeza ficaram encantados,
+
+9
+00:00:16,120 --> 00:00:17,374
+igual todo mundo fica!
