@@ -1,2 +1,10 @@
 __pycache__/
 *.pyc
+# arquivos de trabalho dos vídeos (quadros, logs, áudios intermediários e gravações baixadas)
+videos/guara-realista/v_*/
+videos/guara-realista/*.log
+videos/guara-realista/som/xc*.mp3
+videos/guara-realista/som/src/
+videos/guara-realista/dia*/*.mp3
+videos/guara-realista/dia*/*.wav
+videos/guara-realista/dia*/*.log
