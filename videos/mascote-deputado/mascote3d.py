@@ -299,9 +299,16 @@ else:
         if FALA:  # mascote falante: rosto do quadro, aceno só no começo, gestos com a voz
             img.filepath = FALA['rostos'] % f; img.reload()
             v = FALA['boca'][min(f, len(FALA['boca']) - 1)]
-            amp = 1.0 if t < 2.2 else 0.25 + 0.5 * v
-            w = math.sin(2 * math.pi * (1.6 if t < 2.2 else 0.9) * t) * amp
-        arm.rotation_euler = (0, math.radians(-18) * w, math.radians(5) * w)
+            # ciclo da mão: acena, desce, fica parada, sobe de novo e acena
+            CIC, ACENA, DESCE, PARADO = 6.0, 2.6, 0.5, 2.4
+            c = t % CIC
+            if c < ACENA: baixa = 0.0
+            elif c < ACENA + DESCE: baixa = (c - ACENA) / DESCE
+            elif c < ACENA + DESCE + PARADO: baixa = 1.0
+            else: baixa = 1 - (c - ACENA - DESCE - PARADO) / (CIC - ACENA - DESCE - PARADO)
+            baixa = baixa * baixa * (3 - 2 * baixa)
+            w = math.sin(2 * math.pi * 1.6 * t) * (1 - baixa)
+        arm.rotation_euler = (0, math.radians(-18) * w + (math.radians(-150) * baixa if FALA else 0), math.radians(5) * w)
         nod = math.radians(4) * FALA['boca'][min(f, len(FALA['boca']) - 1)] if FALA else 0
         hd.rotation_euler = (nod + math.radians(3) * math.sin(2 * math.pi * 0.9 * t + 1), math.radians(5) * math.sin(2 * math.pi * 0.8 * t), math.radians(6) * math.sin(2 * math.pi * 0.55 * t))
         root.location = (0, 0, 0.012 * abs(math.sin(2 * math.pi * 0.8 * t)))
