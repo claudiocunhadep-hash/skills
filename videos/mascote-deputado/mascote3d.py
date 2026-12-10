@@ -290,11 +290,20 @@ else:
     hd = pivot('pescoco', (0, -0.1, 1.24), head)
     body = [o for o in col.objects if o.type == 'MESH' and o.parent is None and o.data.materials and o.data.materials[0].name != 'fundo']
     root = pivot('raiz', (0, 0, 0), body + [arm, hd])
-    for f in range(ANIM):
+    import json, os as _os
+    FALA = json.load(open(_os.environ['FALA'])) if _os.environ.get('FALA') else None
+    F0 = int(_os.environ.get('F0', '0'))
+    for f in range(F0, ANIM):
         t = f / 30.0
         w = math.sin(2 * math.pi * 1.6 * t)
+        if FALA:  # mascote falante: rosto do quadro, aceno só no começo, gestos com a voz
+            img.filepath = FALA['rostos'] % f; img.reload()
+            v = FALA['boca'][min(f, len(FALA['boca']) - 1)]
+            amp = 1.0 if t < 2.2 else 0.25 + 0.5 * v
+            w = math.sin(2 * math.pi * (1.6 if t < 2.2 else 0.9) * t) * amp
         arm.rotation_euler = (0, math.radians(-18) * w, math.radians(5) * w)
-        hd.rotation_euler = (math.radians(3) * math.sin(2 * math.pi * 0.9 * t + 1), math.radians(5) * math.sin(2 * math.pi * 0.8 * t), math.radians(6) * math.sin(2 * math.pi * 0.55 * t))
+        nod = math.radians(4) * FALA['boca'][min(f, len(FALA['boca']) - 1)] if FALA else 0
+        hd.rotation_euler = (nod + math.radians(3) * math.sin(2 * math.pi * 0.9 * t + 1), math.radians(5) * math.sin(2 * math.pi * 0.8 * t), math.radians(6) * math.sin(2 * math.pi * 0.55 * t))
         root.location = (0, 0, 0.012 * abs(math.sin(2 * math.pi * 0.8 * t)))
         root.rotation_euler = (0, math.radians(1.5) * math.sin(2 * math.pi * 0.4 * t), 0)
         scene.render.filepath = OUT + '%04d.png' % f
