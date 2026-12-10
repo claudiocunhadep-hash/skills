@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 
 S = 2  # fator de ampliação
-_src = Image.open(__file__.rsplit('/', 1)[0] + '/../mascote-deputado/cabeca_foto5.png').convert('RGBA')
+_src = Image.open(__file__.rsplit('/', 1)[0] + '/cabeca_cabelo.png').convert('RGBA')
 _src = _src.resize((_src.width * S, _src.height * S), Image.LANCZOS)
 BASE = np.asarray(_src).astype(np.float32)
 from PIL import ImageFilter
