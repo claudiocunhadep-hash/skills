@@ -8,7 +8,7 @@ inputs,filt=[],[]
 for i,(a,b,t) in enumerate(falas):
     mp3=f"vozes_loc/{i:02d}.mp3"
     subprocess.run(["edge-tts","--proxy",os.environ["HTTPS_PROXY"],"--voice","pt-BR-AntonioNeural","--rate","+8%","--pitch=-7Hz","--text",t,"--write-media",mp3],check=True,capture_output=True)
-    off=0.3 if i>0 else 0.2; slot=(b-a)-0.5-off
+    off=0.3 if i>0 else 0.1; slot=(b-a)-(0.5 if i>0 else 0.2)-off
     L=dur(mp3); tempo=max(1.0,L/slot)
     print(f"{i:02d} slot={slot:.1f}s voz={L:.1f}s tempo={tempo:.2f}")
     inputs+=["-i",mp3]; ms=int((a+off)*1000)
